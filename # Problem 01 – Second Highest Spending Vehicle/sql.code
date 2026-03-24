@@ -1,0 +1,10 @@
+ SELECT vehicle_id, total_spend
+FROM (
+    SELECT
+        vehicle_id,
+        SUM(fuel_amount_rs) AS total_spend,
+        DENSE_RANK() OVER (ORDER BY SUM(fuel_amount_rs) DESC) AS rnk
+    FROM fuel_transactions
+    GROUP BY vehicle_id
+) t
+WHERE rnk = 2;
